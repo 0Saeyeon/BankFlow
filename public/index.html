@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>BankFlow — Gestion de comptes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#dashboard" data-view="dashboard" aria-label="BankFlow, tableau de bord">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>bank<span class="brand-accent">flow</span><small>Gestion de comptes</small></span>
+      </a>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span> Tableau de bord</button>
+        <button class="nav-link" data-view="accounts"><span class="nav-icon" aria-hidden="true">▤</span> Comptes</button>
+        <button class="nav-link" data-view="history"><span class="nav-icon" aria-hidden="true">⇄</span> Transactions</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="environment"><span class="status-dot" id="mode-dot"></span><div><strong id="mode-title">Connexion locale</strong><small id="mode-description">Vérification du serveur…</small></div></div>
+        <p>Projet de démonstration.<br>Utiliser uniquement des données fictives.</p>
+      </div>
+    </aside>
+    <main id="content" class="workspace" tabindex="-1">
+      <header class="topbar">
+        <span class="breadcrumb">BankFlow <span aria-hidden="true">/</span> <strong id="crumb">Tableau de bord</strong></span>
+        <div class="header-right"><span class="connection" id="connection-label" role="status">Connexion…</span><span class="workspace-avatar" aria-hidden="true">BF</span></div>
+      </header>
+      <div class="main-content">
+        <div id="global-error" class="global-error" hidden role="alert"><span id="global-error-text"></span><button class="btn secondary small" id="retry">Réessayer</button></div>
+        <section id="view-dashboard" class="view" aria-labelledby="dashboard-title">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="dashboard-date"></p><h1 id="dashboard-title">Tableau de bord</h1><p>Une vue d'ensemble de vos comptes et de leur activité.</p></div>
+            <button class="btn primary" data-action="create"><span aria-hidden="true">＋</span> Nouveau compte</button>
+          </div>
+          <div class="section-bar"><h2>Aperçu des finances</h2><label class="inline-label" for="dashboard-currency">Devise <select id="dashboard-currency" class="compact-select"><option>CAD</option><option>USD</option><option>EUR</option></select></label></div>
+          <div class="metrics">
+            <article class="metric balance-card"><div class="metric-label"><span>Solde total</span><span class="metric-symbol" aria-hidden="true">↗</span></div><strong id="total-balance">—</strong><div class="metric-note" id="balance-note">Comptes actifs · CAD</div></article>
+            <article class="metric"><div class="metric-label"><span>Entrées</span><span class="metric-symbol positive" aria-hidden="true">↙</span></div><strong id="total-credit">—</strong><div class="metric-note">30 derniers jours</div></article>
+            <article class="metric"><div class="metric-label"><span>Sorties</span><span class="metric-symbol negative" aria-hidden="true">↗</span></div><strong id="total-debit">—</strong><div class="metric-note">30 derniers jours</div></article>
+            <article class="metric count-card"><div class="metric-label"><span>Comptes actifs</span><span class="metric-symbol neutral" aria-hidden="true">▤</span></div><strong id="active-count">—</strong><div class="metric-note" id="count-note">Dans cette devise</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel cashflow">
+              <div class="panel-heading"><div><h2>Flux d'argent</h2><p>Entrées et sorties sur 30 jours</p></div><div class="legend"><span><i class="legend-dot income"></i> Entrées</span><span><i class="legend-dot outcome"></i> Sorties</span></div></div>
+              <div id="flow-chart" class="flow-chart" aria-label="Graphique des flux d'argent"></div>
+            </article>
+            <article class="panel allocation">
+              <div class="panel-heading"><div><h2>Répartition des soldes</h2><p id="allocation-subtitle">Par type de compte</p></div></div>
+              <div class="allocation-total" id="allocation-total">—</div>
+              <div class="allocation-strip" id="allocation-strip" aria-hidden="true"></div>
+              <div id="allocation-list" class="allocation-list"></div>
+            </article>
+          </div>
+          <article class="panel table-panel">
+            <div class="panel-heading"><div><h2>Comptes</h2><p id="dashboard-account-count">Comptes dans la devise choisie</p></div><button class="btn text-btn" data-view="accounts">Tous les comptes <span aria-hidden="true">→</span></button></div>
+            <div class="table-scroll"><table><thead><tr><th>Compte</th><th>Devise</th><th class="number">Solde</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="dashboard-accounts"></tbody></table></div>
+          </article>
+          <article class="panel table-panel">
+            <div class="panel-heading"><div><h2>Transactions récentes</h2><p>Dernières opérations dans cette devise</p></div><button class="btn text-btn" data-view="history">Tout l'historique <span aria-hidden="true">→</span></button></div>
+            <div class="table-scroll"><table><thead><tr><th>Opération</th><th>Compte</th><th>Date</th><th class="number">Montant</th><th class="number">Solde après</th></tr></thead><tbody id="dashboard-history"></tbody></table></div>
+          </article>
+        </section>
+
+        <section id="view-accounts" class="view" hidden aria-labelledby="accounts-title">
+          <div class="page-heading"><div><h1 id="accounts-title">Comptes</h1><p>Consultez, ouvrez et gérez les comptes bancaires.</p></div><button class="btn primary" data-action="create"><span aria-hidden="true">＋</span> Nouveau compte</button></div>
+          <div class="panel list-panel">
+            <div class="filters">
+              <label class="search-label">Rechercher<input id="account-search" type="search" placeholder="Numéro ou type de compte" autocomplete="off"></label>
+              <label>Type<select id="account-type"><option value="">Tous</option><option value="Cheque">Chèque</option><option value="Epargne">Épargne</option><option>CELI</option></select></label>
+              <label>Devise<select id="account-currency"><option value="">Toutes</option><option>CAD</option><option>USD</option><option>EUR</option></select></label>
+              <label>Statut<select id="account-status"><option value="">Tous</option><option value="ACTIF">Actif</option><option value="FERME">Fermé</option></select></label>
+            </div>
+            <div class="list-summary"><span id="account-count"></span><button class="btn text-btn" id="reset-accounts">Réinitialiser les filtres</button></div>
+            <div class="table-scroll"><table><thead><tr><th>Compte</th><th>Devise</th><th class="number">Solde</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="all-accounts"></tbody></table></div>
+          </div>
+        </section>
+
+        <section id="view-history" class="view" hidden aria-labelledby="history-title">
+          <div class="page-heading"><div><h1 id="history-title">Transactions</h1><p>Retrouvez les opérations et le solde après chaque mouvement.</p></div></div>
+          <div class="panel list-panel">
+            <div class="filters">
+              <label class="search-label">Compte<input id="history-search" type="search" placeholder="Ex. C-1001" autocomplete="off"></label>
+              <label>Opération<select id="history-type"><option value="">Toutes</option><option value="OUVERTURE">Ouverture</option><option value="CREDIT">Crédit</option><option value="DEBIT">Débit</option><option value="FERMETURE">Fermeture</option></select></label>
+              <label>Devise<select id="history-currency"><option value="">Toutes</option><option>CAD</option><option>USD</option><option>EUR</option></select></label>
+            </div>
+            <div class="list-summary"><span id="history-count"></span><button class="btn text-btn" id="reset-history">Réinitialiser les filtres</button></div>
+            <div class="table-scroll"><table><thead><tr><th>Opération</th><th>Compte</th><th>Date</th><th class="number">Montant</th><th class="number">Solde après</th></tr></thead><tbody id="all-history"></tbody></table></div>
+          </div>
+        </section>
+      </div>
+      <footer class="footer">BankFlow <span>•</span> Projet académique de gestion bancaire</footer>
+    </main>
+  </div>
+
+  <dialog id="operation-dialog" aria-labelledby="dialog-title">
+    <form id="operation-form">
+      <div class="dialog-heading"><div><h2 id="dialog-title"></h2><p id="dialog-subtitle"></p></div><button class="close-icon" type="button" id="close-dialog" aria-label="Fermer">×</button></div>
+      <div id="dialog-fields"></div>
+      <p id="dialog-status" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="btn secondary" id="cancel-dialog">Annuler</button><button type="submit" class="btn primary" id="submit-dialog">Confirmer</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "BankFlow \u2014 Local API demo",
+    "description": "Run the numbered sequence once on fresh demo data. All sample account numbers are fictional. Restart demo mode to reset it.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "List accounts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/getAllAccounts"
+      }
+    },
+    {
+      "name": "Get an account",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/getAccount/C-1001"
+      }
+    },
+    {
+      "name": "Create demo account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/createAccount",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero\": \"C-2001\",\n  \"typeCompte\": \"Cheque\",\n  \"solde\": \"100.00\",\n  \"devise\": \"CAD\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Credit 25",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/creditAccount/C-2001/25.00"
+      }
+    },
+    {
+      "name": "Reject insufficient balance",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/debitAccount/C-2001/500.00"
+      }
+    },
+    {
+      "name": "Debit 125",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/debitAccount/C-2001/125.00"
+      }
+    },
+    {
+      "name": "Close zero-balance account",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/closeAccount/C-2001"
+      }
+    },
+    {
+      "name": "Account history",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/getTransactions?numero=C-2001"
+      }
+    }
+  ]
+}

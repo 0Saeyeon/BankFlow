@@ -1,0 +1,31 @@
+BANKFLOW — GUIDE POUR L'INSTALLATION LOCALE
+==========================================
+1. Décompressez BankFlow.zip dans Documents ou IdeaProjects.
+   Ouvrez le dossier BankFlow dans IntelliJ ou VS Code.
+2. Ouvrez un terminal dans ce dossier.
+   Vérifiez Node et npm : node -v ; npm -v
+   Installez les dépendances : npm ci
+3. Pour tester immédiatement sans MySQL :
+   npm run demo
+   Ouvrez http://127.0.0.1:3000 dans le navigateur.
+   Les données fictives sont réinitialisées au redémarrage.
+4. Une fois l'interface vérifiée, appuyez sur Ctrl+C.
+5. Pour connecter XAMPP / MariaDB :
+   - Démarrez uniquement le serveur MySQL de XAMPP (comme avec ProjetDVD).
+   - Dans phpMyAdmin, importez db/schema.sql puis db/demo-data.sql.
+   - La nouvelle base bankflow_demo ne remplace ni banque ni GestionComptes.
+   - Dans PowerShell, depuis BankFlow :
+       Copy-Item .env.example .env
+       notepad .env
+   - Renseignez DB_USER, DB_PASSWORD, DB_PORT selon votre installation.
+     Ne partagez pas votre mot de passe dans une capture ou GitHub.
+   - Exécutez : npm start
+   - Ouvrez http://127.0.0.1:3000 ; l'indicateur doit montrer une base connectée.
+6. Vérifiez les opérations : création, crédit, débit, fonds insuffisants,
+   recherche, filtres, fermeture d'un compte à solde nul, historique.
+   Exécutez npm test pour les tests automatisés du mode mémoire.
+7. Avant publication, réalisez vos propres captures d'écran. Le README
+   anglais contient déjà les fonctionnalités et les instructions.
+
+Ne copiez pas d'anciennes données clients, fichiers .env ou node_modules.
+Cette application est une simulation locale sans authentification.
